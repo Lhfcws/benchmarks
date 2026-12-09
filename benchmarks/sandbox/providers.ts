@@ -128,6 +128,10 @@ export const providers: ProviderConfig[] = [
     name: 'boxlite',
     requiredEnvVars: ['BOXLITE_API_KEY'],
     createCompute: () => boxlite({ apiKey: process.env.BOXLITE_API_KEY! }),
+    // TTI runs the adapter default image (node:22-alpine) on 1 vCPU; the
+    // adapter's 512 MiB SDK default is overridden to the benchmark's 128 MiB
+    // shape (cpus defaults to 1). DAX overrides memory to 16 GiB.
+    sandboxOptions: { memoryMiB: 128 },
   },
   {
     name: 'briq',
