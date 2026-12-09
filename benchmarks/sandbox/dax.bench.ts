@@ -212,6 +212,10 @@ const DAX_RESOURCE_OPTIONS: Record<string, Record<string, any>> = {
   kosa8:        { timeout: 900_000 },
   // Boat sizes via fixed machine `type`; `large` is 8 vCPU / 16 GB.
   boat:         { type: 'large' },
+  // BoxLite sizes at create() via cpus/memory_mib (adapter native fields);
+  // keepAwake disables the 900 s idle auto-stop so the box cannot pause
+  // mid-build (auto-resume would recover it, at the cost of timing variance).
+  boxlite:      { cpus: 8, memory_mib: 16384, keepAwake: true },
   // Styne `large` is 8 vCPU / 16 GiB; its default 300s lifetime is below the
   // 10-min build deadline, so raise it (same backstop as blaxel/novita).
   styne:        { size: 'large', timeout: 900_000 },
