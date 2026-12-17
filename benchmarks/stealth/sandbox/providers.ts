@@ -430,6 +430,10 @@ export const providers: ProviderConfig[] = [
     name: 'boxlite',
     requiredEnvVars: ['BOXLITE_API_KEY'],
     createCompute: () => boxlite({ apiKey: process.env.BOXLITE_API_KEY! }),
+    // Local probe: Debian node:22 instead of the adapter's alpine default so
+    // bash-only workloads (rootfs NS timing, arithmetic) run; sized benches
+    // already pass node:22 via sizes.ts. oci-tti overrides the image itself.
+    sandboxOptions: { image: 'node:22' },
   },
   {
     name: 'amber',
